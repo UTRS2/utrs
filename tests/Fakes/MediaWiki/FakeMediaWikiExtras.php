@@ -51,6 +51,10 @@ class FakeMediaWikiExtras implements MediaWikiExtras
         if (in_array('staff', $user['rights'])) {
             $globalrights[] = 'staff';
         }
+
+        if (in_array('wmf-legal', $user['rights'])) {
+            $globalrights[] = 'wmf-legal';
+        }
         return $globalrights;
     }
 }
