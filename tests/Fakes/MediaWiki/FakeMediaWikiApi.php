@@ -4,9 +4,8 @@ namespace Tests\Fakes\MediaWiki;
 
 use App\Services\MediaWiki\Api\MediaWikiApi;
 use App\Services\MediaWiki\Api\MediaWikiExtras;
-use MediaWiki\Api\MediaWikiApi as AddwikiMediaWikiApi;
-use MediaWiki\Api\MediawikiFactory;
-use RuntimeException;
+use Addwiki\Mediawiki\Api\Client\Action\ActionApi;
+use Addwiki\Mediawiki\Api\MediawikiFactory;
 
 class FakeMediaWikiApi implements MediaWikiApi
 {
@@ -27,12 +26,12 @@ class FakeMediaWikiApi implements MediaWikiApi
         return $this->repository;
     }
 
-    public function getAddWikiMediaWikiApi(): AddwikiMediaWikiApi
+    public function getAddwikiMediaWikiApi(): ActionApi
     {
-        return new FakeMediaWikiApiAddwikiApi($this);
+        return new FakeMediaWikiApiAddwikiApi();
     }
 
-    public function getAddWikiServices(): MediawikiFactory
+    public function getAddwikiServices(): MediawikiFactory
     {
         return new FakeMediaWikiApiServiceFactory($this);
     }

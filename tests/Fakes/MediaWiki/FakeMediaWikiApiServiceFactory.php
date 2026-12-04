@@ -2,21 +2,21 @@
 
 namespace Tests\Fakes\MediaWiki;
 
-use MediaWiki\Api\MediawikiFactory;
+use Addwiki\Mediawiki\Api\MediawikiFactory;
+use Addwiki\Mediawiki\Api\Service\UserGetter;
 use Tests\Fakes\MediaWiki\Factories\FakeUserGetter;
 
 class FakeMediaWikiApiServiceFactory extends MediawikiFactory
 {
     private $fakeApi;
-    private $wiki;
 
     public function __construct(FakeMediaWikiApi $api)
     {
-        parent::__construct($api->getAddWikiMediaWikiApi());
+        parent::__construct($api->getAddwikiMediaWikiApi());
         $this->fakeApi = $api;
     }
 
-    public function newUserGetter()
+    public function newUserGetter(): UserGetter
     {
         return new FakeUserGetter($this->fakeApi);
     }

@@ -21,6 +21,7 @@ class GlobalAccessCheckerTest extends TestCase
         $this->assertSame([], $checker->getUserGroups($oldStaff['name']));
         $this->assertEqualsCanonicalizing(['steward', 'user'], $checker->getUserGroups($steward['name']));
         $this->assertEqualsCanonicalizing(['steward', 'staff', 'user'], $checker->getUserGroups($both['name']));
+        $this->assertSame([], $checker->getUserGroups('Missing user'));
         $this->assertSame(['steward', 'staff', 'user'], $checker->getGroupsToCheck());
     }
 }
