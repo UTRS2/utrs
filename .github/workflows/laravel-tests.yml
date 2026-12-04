@@ -12,7 +12,7 @@ jobs:
     strategy:
       matrix:
         php-versions:
-          - 8.3
+          - 8.4
     services:
       mysql:
         image: mariadb:10.5
@@ -27,7 +27,7 @@ jobs:
       - name: Install PHP
         uses: shivammathur/setup-php@v2
         with:
-          extensions: zip, mbstring, dom, fileinfo, mysql
+          extensions: zip, mbstring, dom, fileinfo, mysql, pdo_sqlite
           php-version: ${{ matrix.php-versions }}
       - uses: actions/checkout@v4
       - name: Copy env file

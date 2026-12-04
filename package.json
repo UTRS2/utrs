@@ -24,6 +24,7 @@
         "@popperjs/core": "^2",
         "axios": "^1.13.5",
         "bootstrap": "^5.3.8",
+        "chart.js": "^4.6.2",
         "cross-env": "^10.1.0",
         "jquery": "^4.0.0",
         "lodash": "^4.17.23",

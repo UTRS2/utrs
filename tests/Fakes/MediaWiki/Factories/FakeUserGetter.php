@@ -2,8 +2,8 @@
 
 namespace Tests\Fakes\MediaWiki\Factories;
 
-use MediaWiki\Api\Service\UserGetter;
-use ReflectionObject;
+use Addwiki\Mediawiki\Api\Service\UserGetter;
+use Addwiki\Mediawiki\DataModel\User;
 use Tests\Fakes\MediaWiki\FakeMediaWikiApi;
 
 class FakeUserGetter extends UserGetter
@@ -12,15 +12,25 @@ class FakeUserGetter extends UserGetter
 
     public function __construct(FakeMediaWikiApi $api)
     {
-        parent::__construct($api->getAddWikiMediaWikiApi());
+        parent::__construct($api->getAddwikiMediaWikiApi());
         $this->fakeApi = $api;
     }
 
-    public function getFromUsername($username)
+    public function getFromUsername(string $username): User
     {
-        $reflector = new ReflectionObject($this);
-        $method = $reflector->getMethod('newUserFromListUsersResult');
-        $method->setAccessible(true);
-        return $method->invoke($this, $this->fakeApi->getRepository()->getFakeUser($this->fakeApi->getWikiName(), $username));
+        $user = $this->fakeApi->getRepository()->getFakeUser($this->fakeApi->getWikiName(), $username);
+        if ($user === null) {
+            return new User($username, 0, 0, null, ['groups' => [], 'implicitgroups' => []], [], '');
+        }
+
+        return new User(
+            $user['name'],
+            $user['userid'],
+            $user['editcount'],
+            $user['registration'],
+            ['groups' => $user['groups'], 'implicitgroups' => $user['implicitgroups']],
+            $user['rights'],
+            $user['gender']
+        );
     }
 }

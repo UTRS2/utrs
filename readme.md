@@ -2,6 +2,8 @@
 
 ## Getting UTRS2 working in a dev environment
 
+PHP 8.4 or newer is required.
+
 1. Clone into a directory
 2. composer install
 3. cp .env.example .env
@@ -21,6 +23,8 @@ to work correctly.
 The frontend is built using Bootstrap 4. It uses `purgecss` to remove unused classes to reduce bundle size. This can create complications for development.
 
 First, install NPM dependencies using `npm install`. Then, you can use Laravel Mix (webpack wrapper) to build assets:
+
+The statistics charts use a locally bundled Chart.js asset. Run `npm run build` during deployment and serve `public/build` with the application.
 
 * Use `npm run dev` to start Webpack mix in development watch mode. That mode does not use PurgeCSS and it re-builds
   all assets when it detects a change. This is most useful when working with JavaScript or when modifying the SCSS files.

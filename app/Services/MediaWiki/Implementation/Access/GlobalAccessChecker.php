@@ -35,9 +35,17 @@ class GlobalAccessChecker extends BaseAccessChecker
 
     protected function fetchGroups(User $user): array
     {
-        return $this
+        $groups = $this
             ->getApi()
             ->getMediaWikiExtras()
             ->getGlobalGroupMembership($user->getName());
+
+        // The local staff permission corresponds to the wmf-legal global group.
+        $groups = array_diff($groups, ['staff']);
+        if (in_array('wmf-legal', $groups, true)) {
+            $groups[] = 'staff';
+        }
+
+        return $groups;
     }
 }
