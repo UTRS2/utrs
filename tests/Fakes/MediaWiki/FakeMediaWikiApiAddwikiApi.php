@@ -2,15 +2,25 @@
 
 namespace Tests\Fakes\MediaWiki;
 
-use MediaWiki\Api\MediaWikiApi;
+use Addwiki\Mediawiki\Api\Client\Action\ActionApi;
+use Addwiki\Mediawiki\Api\Client\Request\Request;
+use GuzzleHttp\Promise\PromiseInterface;
+use RuntimeException;
 
-class FakeMediaWikiApiAddwikiApi extends MediaWikiApi
+class FakeMediaWikiApiAddwikiApi extends ActionApi
 {
-    private $api;
-
-    public function __construct(FakeMediaWikiApi $api)
+    public function __construct()
     {
         parent::__construct('https://example.invalid/w/api.php');
-        $this->api = $api;
+    }
+
+    public function request(Request $request)
+    {
+        throw new RuntimeException('Not supported in this fake');
+    }
+
+    public function requestAsync(Request $request): PromiseInterface
+    {
+        throw new RuntimeException('Not supported in this fake');
     }
 }
