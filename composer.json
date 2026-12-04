@@ -10,8 +10,7 @@
     "require": {
         "php": "^8.2",
         "ext-json": "*",
-        "addwiki/mediawiki-api": "^3",
-        "addwiki/mediawiki-api-base": "^3",
+        "addwiki/addwiki": "^4",
         "deeplcom/deepl-php": "^1.6",
         "doctrine/dbal": "^4",
         "guzzlehttp/guzzle": "^7",
