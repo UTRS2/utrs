@@ -174,7 +174,6 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-        Khill\Lavacharts\Laravel\LavachartsServiceProvider::class,
         MarvinLabs\DiscordLogger\ServiceProvider::class,
 
     ],
@@ -231,7 +230,6 @@ return [
 
         'MediaWikiRepository' => App\Services\Facades\MediaWikiRepository::class,
         'Version' => App\Services\Facades\Version::class,
-        'Lava' => Khill\Lavacharts\Laravel\LavachartsFacade::class,
         'Proxycheck' => \proxycheck\proxycheck::class,
 
     ],

@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Models\Appeal;
 use App\Models\User;
 use Carbon\Carbon;
-use Khill\Lavacharts\Laravel\LavachartsFacade as Lava;
 use Illuminate\Support\Facades\DB;
 
 class StatsController extends Controller
@@ -69,18 +68,16 @@ class StatsController extends Controller
         } else {
             $dbdata = Appeal::where('submitted', '>',Carbon::now()->subDays($numericDay))->where('wiki_id',$wiki_id)->get();
         }
+        $chartData = null;
         if($requestedChart == 'apppd') {
             $date = Carbon::now()->subDays($numericDay);
-            $chart_data = \Lava::DataTable();
-            $chart_data->addDateColumn('Date')
-                ->addNumberColumn('Appeals')
-                ->setDateTimeFormat('Y-m-d');
+            $rows = [];
             for ($i = 0; $i < $numericDay; $i++) {
-                $chart_data->addRow([$date->format('Y-m-d'), $dbdata->where('blockfound',1)->where('submitted', '>', $date)->where('submitted', '<', $date->addDays(1))->count()]);
+                $rows[] = [$date->format('Y-m-d'), $dbdata->where('blockfound',1)->where('submitted', '>', $date)->where('submitted', '<', $date->addDays(1))->count()];
                 
             }
 
-            \Lava::ColumnChart('perday', $chart_data, [
+            $chartData = ['type' => 'ColumnChart', 'columns' => [['date', 'Date'], ['number', 'Appeals']], 'rows' => $rows, 'options' => [
                 'title' => 'Per days appeals in the last '.$numericDay.' days where the block was found - '.$requestedWiki,
                 'legend' => [
                     'position' => 'none'
@@ -88,20 +85,18 @@ class StatsController extends Controller
                 'colors' => ['#0000FF'],
                 'height' => 500,
                 'width' => 1000,
-            ]);
+            ]];
         }
 
         if ($requestedChart == 'appstate') {
-            $chart_data = \Lava::DataTable();
-            $chart_data->addStringColumn('global_appstat')
-                ->addNumberColumn('Number of appeals')
-                ->addRow(['Total appeals in time period', $dbdata->count()])
-                ->addRow(['Accepted', $dbdata->where('status', Appeal::STATUS_ACCEPT)->count()])
-                ->addRow(['Declined', $dbdata->where('status', Appeal::STATUS_DECLINE)->count()])
-                ->addRow(['Expired', $dbdata->where('status', Appeal::STATUS_EXPIRE)->count()])
-                ->addRow(['Still under review', $dbdata->where('status', Appeal::STATUS_OPEN)->count()]);
-
-            \Lava::BarChart('appstate', $chart_data, [
+            $rows = [
+                ['Total appeals in time period', $dbdata->count()],
+                ['Accepted', $dbdata->where('status', Appeal::STATUS_ACCEPT)->count()],
+                ['Declined', $dbdata->where('status', Appeal::STATUS_DECLINE)->count()],
+                ['Expired', $dbdata->where('status', Appeal::STATUS_EXPIRE)->count()],
+                ['Still under review', $dbdata->where('status', Appeal::STATUS_OPEN)->count()],
+            ];
+            $chartData = ['type' => 'BarChart', 'columns' => [['string', 'global_appstat'], ['number', 'Number of appeals']], 'rows' => $rows, 'options' => [
                 'title' => 'Appeals in the last '.$numericDay.' days - '.$requestedWiki,
                 'legend' => [
                     'position' => 'none'
@@ -109,14 +104,12 @@ class StatsController extends Controller
                 'colors' => ['#FF0000', '#0000FF'],
                 'height' => 500,
                 'width' => 1000,
-            ]);
+            ]];
         }
 
         if ($requestedChart == 'blkadm') {
             $date = Carbon::now()->subDays($numericDay);
-            $chart_data = \Lava::DataTable();
-            $chart_data->addStringColumn('Administrator')
-                ->addNumberColumn('Number of times they are blocking admins');
+            $rows = [];
             $admins = [];
             $dbdata = $dbdata->where('blockfound',1);
             foreach ($dbdata as $appeal) {
@@ -139,9 +132,9 @@ class StatsController extends Controller
             //sort the array by the number of times they are blocking admins
             arsort($admins);
             foreach ($admins as $admin => $count) {
-                $chart_data->addRow([$admin, $count]);
+                $rows[] = [(string) $admin, $count];
             }
-            \Lava::BarChart('admincount', $chart_data, [
+            $chartData = ['type' => 'BarChart', 'columns' => [['string', 'Administrator'], ['number', 'Number of times they are blocking admins']], 'rows' => $rows, 'options' => [
                 'title' => 'Number of requests per block admin if over 30 appeals in last '.$numericDay.' days - '.$requestedWiki,
                 'legend' => [
                     'position' => 'none'
@@ -149,13 +142,11 @@ class StatsController extends Controller
                 'colors' => ['#0000FF'],
                 'height' => 1500,
                 'width' => 1000,
-            ]);
+            ]];
         }
 
         if ($requestedChart == 'blkreason' && $requestedWiki != 'all') {
-            $chart_data = \Lava::DataTable();
-            $chart_data->addStringColumn('Reason')
-                ->addNumberColumn('Number of times a reason was used in the last '.$numericDay.' days');
+            $rows = [];
             $reasons = [];
             $other = 0;
             $dbdata = $dbdata->where('blockfound',1);
@@ -247,9 +238,9 @@ class StatsController extends Controller
             }
             arsort($reasons);
             foreach ($reasons as $reason => $count) {
-                $chart_data->addRow([$reason, $count]);
+                $rows[] = [(string) $reason, $count];
             }
-            \Lava::BarChart('blockreason', $chart_data, [
+            $chartData = ['type' => 'BarChart', 'columns' => [['string', 'Reason'], ['number', 'Number of times a reason was used in the last '.$numericDay.' days']], 'rows' => $rows, 'options' => [
                 'title' => 'Number of requests per block reason if over 10 appeals in last '.$numericDay.' days - '.$requestedWiki,
                 'legend' => [
                     'position' => 'none'
@@ -257,14 +248,12 @@ class StatsController extends Controller
                 'colors' => ['#0000FF'],
                 'height' => 1700,
                 'width' => 1300,
-            ]);
+            ]];
         }
 
         if ($requestedChart == 'hanadm') {
             $date = Carbon::now()->subDays($numericDay);
-            $chart_data = \Lava::DataTable();
-            $chart_data->addStringColumn('Administrator')
-                ->addNumberColumn('Number of appeals handled');
+            $rows = [];
             $admins = [];
             $admindb = [];
             $dbdata = $dbdata->where('blockfound',1)->where('submitted', '>',Carbon::now()->subDays($numericDay))->where('status', '!=', Appeal::STATUS_OPEN)->where('status', '!=', Appeal::STATUS_EXPIRE);
@@ -297,9 +286,9 @@ class StatsController extends Controller
             //sort the array by the number of times they are blocking admins
             arsort($admins);
             foreach ($admins as $admin => $count) {
-                $chart_data->addRow([$admin, $count]);
+                $rows[] = [(string) $admin, $count];
             }
-            \Lava::BarChart('admhandle', $chart_data, [
+            $chartData = ['type' => 'BarChart', 'columns' => [['string', 'Administrator'], ['number', 'Number of appeals handled']], 'rows' => $rows, 'options' => [
                 'title' => 'Number of appeals handled (>5) for last '.$numericDay.' days - '.$requestedWiki,
                 'legend' => [
                     'position' => 'none'
@@ -307,7 +296,7 @@ class StatsController extends Controller
                 'colors' => ['#0000FF'],
                 'height' => 1500,
                 'width' => 1000,
-            ]);
+            ]];
         }
 
         $chartlinks = [
@@ -330,7 +319,7 @@ class StatsController extends Controller
             'all' => '/statistics/'.$requestedChart.'/all/'.$requestedLength,
         ];
 
-        return view('stats.appeals', ['chart'=>$requestedChart, 'wiki'=>$requestedWiki, 'chartlinks'=>$chartlinks, 'timelinks'=>$timelinks, 'wikilinks'=>$wikilinks]);
+        return view('stats.appeals', ['chart'=>$requestedChart, 'wiki'=>$requestedWiki, 'chartData'=>$chartData, 'chartlinks'=>$chartlinks, 'timelinks'=>$timelinks, 'wikilinks'=>$wikilinks]);
 
     }
 }

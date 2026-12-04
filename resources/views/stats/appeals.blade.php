@@ -27,27 +27,39 @@
         @endforeach
     </div>
 </div>
-@if($chart == 'apppd')
-    <div id="day_div"></div>
-    @columnchart('perday', 'day_div')
-@elseif($chart == 'blkadm')
-    <div id="blockadmin_div"></div>
-    @barchart('admincount', 'blockadmin_div')
-@elseif($chart == 'blkreason')
-    @if($wiki == 'all')
-        <br /><br />
-        <div class="alert alert-danger" role="alert">
-            Due to varying block reasons and parsing paramaters, this chart is not available for all UTRS wikis. Please select a local wiki.
-        </div>
+@if($chart == 'blkreason' && $wiki == 'all')
+    <br /><br />
+    <div class="alert alert-danger" role="alert">
+        Due to varying block reasons and parsing paramaters, this chart is not available for all UTRS wikis. Please select a local wiki.
+    </div>
+@elseif($chartData)
+    @if(count($chartData['rows']) === 0)
+        <p>No data available</p>
     @else
-        <div id="blockreason_div"></div>
-        @barchart('blockreason', 'blockreason_div')
+        @php
+            $height = $chartData['type'] === 'ColumnChart'
+                ? $chartData['options']['height']
+                : max($chartData['options']['height'], count($chartData['rows']) * 28 + 100);
+        @endphp
+        <div style="overflow-x: auto;">
+            <div style="position: relative; width: {{ $chartData['options']['width'] }}px; height: {{ $height }}px;">
+                <canvas id="stats-chart" data-chart="{{ json_encode($chartData, JSON_THROW_ON_ERROR) }}" role="img" aria-label="{{ $chartData['options']['title'] }}"></canvas>
+            </div>
+        </div>
+        <details>
+            <summary>View chart data</summary>
+            <table class="table table-sm">
+                <thead>
+                    <tr><th scope="col">{{ $chartData['columns'][0][1] }}</th><th scope="col">{{ $chartData['columns'][1][1] }}</th></tr>
+                </thead>
+                <tbody>
+                    @foreach($chartData['rows'] as $row)
+                        <tr><td>{{ $row[0] }}</td><td>{{ $row[1] }}</td></tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </details>
+        @vite('resources/js/stats.js')
     @endif
-@elseif($chart == 'appstate')
-    <div id="blocktime_div"></div>
-    @barchart('appstate', 'blocktime_div')
-@elseif($chart == 'hanadm')
-    <div id="admhandle_div"></div>
-    @barchart('admhandle', 'admhandle_div')
 @endif
 @endsection
