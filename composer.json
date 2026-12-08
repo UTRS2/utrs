@@ -11,7 +11,7 @@
         "php": "^8.4",
         "ext-json": "*",
         "addwiki/addwiki": "^4",
-        "deeplcom/deepl-php": "^1.6",
+        "deeplcom/deepl-php": "^2.0",
         "doctrine/dbal": "^4",
         "guzzlehttp/guzzle": "^7",
         "kyslik/column-sortable": "^8",
