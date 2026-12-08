@@ -6,12 +6,11 @@ use App\Models\Appeal;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
 use Tests\Traits\TestHasUsers;
 
-/**
- * @covers \App\Http\Controllers\Appeal\AppealAdvancedSearchController
- */
+#[CoversClass(\App\Http\Controllers\Appeal\AppealAdvancedSearchController::class)]
 class AppealAdvancedSearchTest extends TestCase
 {
     use TestHasUsers;
