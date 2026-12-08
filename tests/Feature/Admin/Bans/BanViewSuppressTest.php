@@ -6,6 +6,7 @@ use App\Models\Ban;
 use App\Models\Wiki;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\WithFaker;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 use Tests\Traits\TestHasUsers;
 
@@ -15,13 +16,7 @@ class BanViewSuppressTest extends TestCase
     use WithFaker;
     use TestHasUsers;
 
-    /**
-     * @test
-     * @dataProvider provideTooladmin
-     * @param string $suppressedOn
-     * @param array $hasOversightOn
-     * @param bool $expectedResult
-     */
+    #[DataProvider('provideTooladmin')]
     public function testBanTargetSuppression(string $suppressedOn, array $hasOversightOn, bool $expectedResult)
     {
         $rights = collect(['enwiki', 'ptwiki', 'global'])

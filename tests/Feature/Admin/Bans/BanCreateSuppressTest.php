@@ -6,6 +6,7 @@ use App\Models\Ban;
 use App\Models\Wiki;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\WithFaker;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 use Tests\Traits\TestHasUsers;
 
@@ -15,11 +16,7 @@ class BanCreateSuppressTest extends TestCase
     use WithFaker;
     use TestHasUsers;
 
-    /**
-     * @dataProvider provideTooladmin
-     * @param array $wikis
-     * @test
-     */
+    #[DataProvider('provideTooladmin')]
     public function test_normal_tooladmin_cant_suppress(array $wikis)
     {
         $user = $this->getTooladminUser([], $wikis);

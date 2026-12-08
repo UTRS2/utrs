@@ -4,12 +4,11 @@ namespace Appeal\Search;
 
 use App\Models\Appeal;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
 use Tests\Traits\TestHasUsers;
 
-/**
- * @covers \App\Http\Controllers\Appeal\AppealQuickSearchController
- */
+#[CoversClass(\App\Http\Controllers\Appeal\AppealQuickSearchController::class)]
 class AppealQuickSearchTest extends TestCase
 {
     use TestHasUsers;

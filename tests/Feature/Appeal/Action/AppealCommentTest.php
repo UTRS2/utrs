@@ -3,10 +3,9 @@
 namespace Tests\Feature\Appeal\Action;
 
 use App\Models\Appeal;
+use PHPUnit\Framework\Attributes\CoversMethod;
 
-/**
- * @covers \App\Http\Controllers\AppealController::comment
- */
+#[CoversMethod(\App\Http\Controllers\AppealController::class, 'comment')]
 class AppealCommentTest extends BaseAppealActionTest
 {
     public function testCanAddPrivateComment()
