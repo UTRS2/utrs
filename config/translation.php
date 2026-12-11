@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'key' => 'c74a84a62ea647b69ca4892aa5a65cda',
+    'key' => env('TRANSLATION_KEY'),
     'source_locale' => 'en',
     'target_locales' => ['fr', 'pt', 'pt-BR', 'pt-PT', 'es', 'qqq', 'qqz'],
 
